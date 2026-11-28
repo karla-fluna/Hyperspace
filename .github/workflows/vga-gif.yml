@@ -41,6 +41,13 @@ jobs:
           sed -i 's/VFLAGS = -Wall/VFLAGS = -Wno-fatal -Wall/' \
             vga_sim/Makefile
 
+      - name: Hold the jump button during the GIF
+        run: |
+         
+          sed -i 's/uint8_t ui_in = 0;/uint8_t ui_in = (gif \&\& frame >= 60 \&\& frame < 180) ? 1 : 0;/' \
+            vga_sim/main.cpp
+          grep -q "frame >= 60" vga_sim/main.cpp
+
       - name: Compile VGA simulation
         working-directory: vga_sim
         run: make -j2 all
@@ -51,21 +58,25 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
           SDL_AUDIODRIVER: dummy
         run: |
+          # The simulator binary is named after the top module in info.yaml
+          TOP=$(awk -F'"' '/top_module:/ {print $2}' ../info.yaml)
+          echo "Top module: $TOP"
+
           xvfb-run -a -s "-screen 0 1280x720x24" \
-            ./obj_dir/Vtt_um_kfl_gdsc --gif 384
+            ./obj_dir/V$TOP --gif 240
 
           test -s output.gif
 
           mkdir -p ../simulation-output
           cp output.gif \
-            ../simulation-output/gdsCircles.gif
+            ../simulation-output/hyperspace.gif
 
       - name: Slow down GIF animation
         run: |
           python3 - <<'PY'
           from PIL import Image, ImageSequence
 
-          path = "simulation-output/gdsCircles.gif"
+          path = "simulation-output/hyperspace.gif"
 
           with Image.open(path) as gif:
               frames = [
@@ -77,21 +88,20 @@ jobs:
               path,
               save_all=True,
               append_images=frames[1:],
-              duration=100,
+              duration=50,
               loop=0,
               optimize=False
           )
 
           print("GIF generated successfully!")
           print("Frames:", len(frames))
-          print("Duration:", len(frames) * 0.1, "seconds")
+          print("Duration:", len(frames) * 0.05, "seconds")
           PY
 
       - name: Upload GIF artifact
         uses: actions/upload-artifact@v4
         with:
-          name: gdsCircles-animation
-          path: simulation-output/gdsCircles.gif
+          name: hyperspace-animation
+          path: simulation-output/hyperspace.gif
           if-no-files-found: error
           retention-days: 30
-
