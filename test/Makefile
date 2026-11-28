@@ -9,6 +9,7 @@ SRC_DIR = $(PWD)/../src
 PROJECT_SOURCES = project.v hvsync_generator.v
 
 
+
 ifneq ($(GATES),yes)
 
 # RTL simulation:
