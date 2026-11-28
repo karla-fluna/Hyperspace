@@ -1,29 +1,23 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
-
 ## How it works
 
-The project generates a VGA video pattern animated circular patterns.
+The project generates a VGA animation of a starfield, like looking out of a spaceship window!
 
-The VGA synchronization module generates the horizontal and vertical synchronization signals and provides the current pixel position. 
+The VGA synchronization module generates the horizontal and vertical synchronization signals and provides the current pixel position.
 
-A hardware-friendly approximation of the distance from the center of each cell is used to generate concentric circular patterns without requiring expensive square-root calculations. The animation is controlled by an internal frame counter, which changes the position of the circular patterns over time.
+Every second line of the screen has one star. Its starting position and its layer come from mixing the row number. Far stars move slowly, close stars are bright and fast. The stars moves to the left.
+
+When `ui[0]` is held, the stars move faster like a the jump to hyperspace. When it's released, the animation slows back down.
+
 
 ## How to test
 
-The project can be tested by connecting the Tiny Tapeout VGA outputs to a compatible VGA display or VGA interface.
+Connect the Tiny Tapeout VGA outputs to a compatible VGA display or VGA interface.
 
-After powering the design and providing the required clock and reset signals, the display should show circular patterns.
+After powering the design and providing the clock (25.175 MHz) and reset, the display should show stars moving slowly to the left. Hold `ui[0]` to jump to hyperspace and release it to slow down.
 
 ## External hardware
 
-No external hardware is required beyond a compatible VGA display or VGA interface for visualizing the generated pattern.
+- TinyVGA PMOD (or compatible VGA interface) and a VGA display
+- A push button or switch on `ui[0]`
 
 KFL
