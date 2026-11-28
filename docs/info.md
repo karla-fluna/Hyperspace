@@ -20,4 +20,4 @@ After powering the design and providing the clock (25.175 MHz) and reset, the di
 - TinyVGA PMOD (or compatible VGA interface) and a VGA display
 - A push button or switch on `ui[0]`
 
-KFL
+KFL - 2026
