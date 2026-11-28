@@ -28,7 +28,7 @@ module tb ();
 `endif
 
   // Replace tt_um_example with your module name:
-  tt_um_kfl_gdsc uut(
+ tt_um_vga_kfl_slHyp uut(
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST
